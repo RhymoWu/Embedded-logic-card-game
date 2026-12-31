@@ -2,16 +2,25 @@
 
 《内嵌逻辑》是一款用 Unity 制作的回合制卡牌游戏。每个房间开战前，你可以把一张牌的效果装到另一张牌上。比如「轻击」原本花 1 点能量打 6 点伤害，装上「猛击」后，费用不变，改为打两次，每次 8 点。
 
-## Unity 项目结构图
+## Unity 项目全景图
+
+[单页交互图](docs/architecture/Unity-Map.html) · [高清 PNG](docs/architecture/Unity-Map.png) · [矢量 SVG](docs/architecture/Unity-Map.svg) · [单页 PDF](docs/architecture/Unity-Map.pdf) · [可编辑的 draw.io](docs/architecture/Unity-Map.drawio)
+
+从中央的 **CombatManager** 开始读。往上看开局和房间推进，往左看牌库与拖牌，往右看怪物与状态结算。蓝色实线表示方法调用，绿色虚线表示数据流向，紫色点线表示事件回调。
+
+[![《内嵌逻辑》Unity 项目全景图，展示模块间的方法调用、数据流向和事件回调](docs/architecture/Unity-Map.png)](docs/architecture/Unity-Map.png)
+
+下载单页 HTML，用浏览器打开。选择「开局」「出牌」「回合」或「伤害」可单独高亮一条流程。点模块看上下游，点连线上的字看调用细节，按 Esc 返回全图。[图标许可](docs/architecture/Lucide-LICENSE.txt)
+
+## 九页分步图
 
 [九页 PDF](docs/architecture/Unity-Architecture.pdf) · [离线交互图](docs/architecture/Unity-Architecture.html) · [可编辑的 draw.io 源文件](docs/architecture/Unity-Architecture.drawio) · [脚本索引与调试练习](docs/Unity-Guide.md)
 
 在 GitHub 上可直接点开下面的图片。下载 HTML 后用浏览器打开，可以搜索卡名或脚本、滚轮缩放、拖动画布。选中模块后，点右上角的「查看源码」就能打开对应文件。离线时仍能读图，跳转到 GitHub 需要联网。
 
-[![《内嵌逻辑》项目总览，箭头连接主菜单、游戏总控、房间、牌库、回合和战斗规则](docs/architecture/01-overview.png)](docs/architecture/01-overview.png)
-
 | 想弄清楚的问题 | 对应的图 |
 | --- | --- |
+| 一局游戏由哪些系统共同完成？ | [01　项目总览](docs/architecture/01-overview.png) |
 | 场景怎么启动，角色数值从哪里来？ | [02　场景与数据](docs/architecture/02-startup.png) |
 | 换房间后保留什么？抽空了怎么洗牌？ | [03　房间与牌堆](docs/architecture/03-deck.png) |
 | 为什么 1 费的「轻击」能打出 8 × 2？ | [04　装备怎么算](docs/architecture/04-equipment.png) |

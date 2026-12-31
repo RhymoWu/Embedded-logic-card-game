@@ -1,6 +1,6 @@
 # 在 Unity 里跟完一局《内嵌逻辑》
 
-[回到总览](../README.md) · [打开九页图](architecture/Unity-Architecture.pdf) · [下载交互图](architecture/Unity-Architecture.html)
+[回到首页](../README.md) · [单页全景图](architecture/Unity-Map.png) · [交互式调用关系图](architecture/Unity-Map.html) · [九页详图](architecture/Unity-Architecture.pdf) · [分步交互图](architecture/Unity-Architecture.html)
 
 第一次读工程，可以先回答一个小问题。玩家把「轻击」拖出手牌，为什么怪物会掉两次血？先追踪一张牌，再追踪一场战斗，最后回头看 Unity 怎么把这些对象放进场景。
 
