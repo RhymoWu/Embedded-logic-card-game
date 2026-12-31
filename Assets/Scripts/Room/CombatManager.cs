@@ -1,5 +1,4 @@
 using System;
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -58,6 +57,34 @@ public class CombatManager : MonoBehaviour
     private CombatEvents events;
     private BuffManager buffManager;
     private bool isInitialized;
+    private float? timeScaleBeforePause;
+
+    public void SetAutoStartBattle(bool autoStart)
+    {
+        autoStartBattle = autoStart;
+    }
+
+    public void SetPaused(bool paused)
+    {
+        if (paused == timeScaleBeforePause.HasValue)
+            return;
+
+        if (paused)
+        {
+            timeScaleBeforePause = Time.timeScale;
+            Time.timeScale = 0f;
+        }
+        else
+        {
+            Time.timeScale = timeScaleBeforePause.Value;
+            timeScaleBeforePause = null;
+        }
+    }
+
+    private void OnDestroy()
+    {
+        SetPaused(false);
+    }
 
     private void Awake()
     {

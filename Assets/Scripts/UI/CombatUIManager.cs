@@ -285,7 +285,7 @@ public class CombatUIManager : MonoBehaviour
                 combatManager.EndPlayerTurn();
             else
                 Debug.LogError("[CombatUIManager] combatManager is missing.");
-        });
+        }, ignoreTimeScale: false);
     }
 
     public void OnPlayerTurnStart()
