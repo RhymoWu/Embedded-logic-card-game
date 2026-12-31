@@ -4,13 +4,25 @@
 
 ## Unity 项目全景图
 
-[单页交互图](docs/architecture/Unity-Map.html) · [高清 PNG](docs/architecture/Unity-Map.png) · [矢量 SVG](docs/architecture/Unity-Map.svg) · [单页 PDF](docs/architecture/Unity-Map.pdf) · [可编辑的 draw.io](docs/architecture/Unity-Map.drawio)
+[交互式全景图](docs/architecture/Unity-Map.html) · [下载演示 HTML](https://github.com/RhymoWu/Embedded-logic-card-game/raw/refs/heads/main/docs/architecture/Unity-Map.html) · [高清 PNG](docs/architecture/Unity-Map.png) · [矢量 SVG](docs/architecture/Unity-Map.svg) · [单页 PDF](docs/architecture/Unity-Map.pdf) · [可编辑的 draw.io](docs/architecture/Unity-Map.drawio)
+
+用浏览器打开下载的 HTML，点 **播放演示**，跟着一场战斗从主菜单走到第 2 个房间。图上的圆点沿箭头移动，旁边同步显示函数、数据、作用和源码行号。点击文件名可以切换源码片段。演示和代码摘录都能离线看，打开 GitHub 原文件需要联网。
+
+按 **空格** 暂停或继续，按 **← / →** 退一步或进一步。可以拖进度条、调倍速，或从下拉菜单跳到 18 个环节中的任意一个。取消「跟随镜头」可以一直看全图。按 **Esc** 退出演示，再点「继续演示」能接着看。
+
+这 167 步按项目源码编排，固定了选牌、洗牌和出牌顺序，方便反复对照。实际游玩会随机抽牌。推荐先看三处。
+
+| 跳到哪一段 | 对照源码看什么 |
+| --- | --- |
+| 第 42–58 步 · 拖出强化轻击 | 从松手到扣费，哥布林的生命为什么分两次从 100 降到 84？ |
+| 第 81–90 步 · 雨血与献祭 | 为什么先登记献祭，等牌离手后才扣玩家的血？ |
+| 第 149–167 步 · 最后一击和结算 | 哥布林生命归零后，为什么还要点「结束回合」才判胜？ |
 
 从中央的 **CombatManager** 开始读。往上看开局和房间推进，往左看牌库与拖牌，往右看怪物与状态结算。蓝色实线表示方法调用，绿色虚线表示数据流向，紫色点线表示事件回调。
 
 [![《内嵌逻辑》Unity 项目全景图，展示模块间的方法调用、数据流向和事件回调](docs/architecture/Unity-Map.png)](docs/architecture/Unity-Map.png)
 
-下载单页 HTML，用浏览器打开。选择「开局」「出牌」「回合」或「伤害」可单独高亮一条流程。点模块看上下游，点连线上的字看调用细节，按 Esc 返回全图。[图标许可](docs/architecture/Lucide-LICENSE.txt)
+自由浏览时，选择「开局」「出牌」「回合」或「伤害」可单独高亮一条流程。点模块看上下游，点连线上的字看调用细节，按 Esc 返回全图。[图标许可](docs/architecture/Lucide-LICENSE.txt)
 
 ## 九页分步图
 
