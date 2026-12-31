@@ -1,0 +1,43 @@
+# Unity generates these folders locally.
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+/[Bb]uild/
+/[Bb]uilds/
+/CardBuild/
+/.build/
+/.dotnet_home/
+
+# Local editor and version control state
+/.plastic/
+*.private
+*.private.*
+.vs/
+.vscode/
+.VSCodeCounter/
+.idea/
+*.csproj
+*.unityproj
+*.sln
+*.slnx
+*.user
+*.userprefs
+*.suo
+*.tmp
+*.opendb
+*.VC.db
+*.log
+Thumbs.db
+.DS_Store
+
+# Personal credentials and local signing keys
+.env
+.env.*
+*.keystore
+*.jks
+*.p12
+*.pfx
